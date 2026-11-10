@@ -797,7 +797,7 @@ def ficha_c(slug):
   <div><p style="margin:0">{d["necesidad"]}</p></div>
   <div>{filas}</div>
   </div>
-</section>
+</section>{enfoque_c(slug)}
 {como}{hice}
 <section class="wrap" style="padding:56px 40px 0;display:flex;flex-direction:column;gap:18px">
   <div class="rule"><h2 class="serif" style="font-size:36px;font-weight:700">Lo que puedo afirmar</h2></div>
@@ -1001,6 +1001,17 @@ def orden_fichas():
     return lista
 
 
+def enfoque_c(slug):
+    """«Enfoque» (prueba del 10-11-2026), tras «La necesidad»: el marco y dónde se ve, con el formato de «La necesidad»."""
+    enf = ENFOQUE.get(slug)
+    if not enf:
+        return ""
+    filas = "".join(f'<div class="step"><b>{a}</b><span>{b}</span></div>' for a, b in enf["marcos"])
+    return (f'\n<section class="wrap" style="padding:56px 40px 0;display:flex;flex-direction:column;gap:18px">'
+            f'<div class="rule"><h2 class="serif" style="font-size:36px;font-weight:700">Enfoque</h2></div>'
+            f'<div class="nec2" style="display:grid;grid-template-columns:1fr 1fr;gap:60px"><div><p style="margin:0">{enf["intro"]}</p></div><div>{filas}</div></div></section>')
+
+
 def ficha_auto(p):
     slug = p["slug"]
     tipos = {s_: t.split(" · ")[0] for s_, _, t, *_ in FICHA_LISTA if s_}  # en la ficha, solo el tipo, sin nivel ni cifra
@@ -1086,15 +1097,7 @@ def ficha_auto(p):
         bloque_nec = (f'\n<section class="wrap" style="padding:56px 40px 0;display:flex;flex-direction:column;gap:18px">'
                       f'<div class="rule"><h2 class="serif" style="font-size:36px;font-weight:700">La necesidad</h2></div>'
                       f'<div class="nec2" style="display:grid;grid-template-columns:{"1fr 1fr" if filas else "1fr"};gap:60px"><div>{parrafos}</div>{der}</div></section>')
-    # «Enfoque» (prueba del 10-11-2026): el marco y dónde se ve, con el formato de «La necesidad»
-    enf = ENFOQUE.get(slug)
-    if enf:
-        filas_e = "".join(f'<div class="step"><b>{a}</b><span>{b}</span></div>' for a, b in enf["marcos"])
-        bloque_nec += (f'\n<section class="wrap" style="padding:56px 40px 0;display:flex;flex-direction:column;gap:18px">'
-                       f'<div class="rule"><h2 class="serif" style="font-size:36px;font-weight:700">Enfoque</h2></div>'
-                       f'<div class="nec2" style="display:grid;grid-template-columns:1fr 1fr;gap:60px"><div><p style="margin:0">{enf["intro"]}</p></div><div>{filas_e}</div></div></section>')
-    tit_facts = ('<div class="rule" style="grid-column:1/-1"><h2 class="serif" style="font-size:36px;font-weight:700">Audiencia y contexto</h2></div>'
-                 if enf else "")
+    bloque_nec += enfoque_c(slug)
     pie_cuerpo = "".join(render_section(x) for x in secs) + (render_section(afirmar) if afirmar else "")
     lista = orden_fichas()
     i = [s_ for s_, _ in lista].index(slug)
@@ -1110,7 +1113,7 @@ def ficha_auto(p):
   </div>
 </section>
 <section class="wrap" style="padding:36px 40px 0;display:grid;grid-template-columns:repeat({max(len(meta), 1)},1fr);gap:14px">
-  {tit_facts}{facts}
+  {facts}
 </section>{bloque_nec}
 {f'<div class="wrap pbody-c">{bloque_visual}</div>' if bloque_visual.strip() else ""}{hice}
 <div class="wrap pbody-c{' caso' if p.get('kind') == 'caso' else ''}">{pie_cuerpo}

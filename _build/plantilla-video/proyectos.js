@@ -11,7 +11,7 @@ window.PROYECTOS = {
     "Ibn Jaldún ha detectado varios fallos en las numerosas pruebas que he realizado."
    ],
    [
-    "En uso",
+    "Publicado",
     "#F2A196",
     "Recurso abierto a disposición de los docentes."
    ],

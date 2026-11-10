@@ -661,7 +661,7 @@ PAGINA = {
                  ("Ver una sesión de ejemplo en PDF", "/assets/pdf/consejo-de-clio-sesion-ucrania.pdf")],
         nota="El vídeo y el PDF se abren sin cuenta. La app pide iniciar sesión en Claude.",
         afirmar=[("Comprobado", "Ibn Jaldún ha detectado varios fallos en las numerosas pruebas que he realizado."),
-                 ("En uso", "Recurso abierto a disposición de los docentes."),
+                 ("Publicado", "Recurso abierto a disposición de los docentes."),  # no «En uso»: aún no se ha llevado a clase (Jorge, 10-11-2026)
                  ("Pendiente", "Medir si las sesiones ahorran tiempo real y cuántos errores deja pasar el revisor.")],
         # el error corregido, de la sesión real: va dentro de «Comprobado»
         capturas=[("/assets/proyectos/consejo-de-clio/ucrania-arendt.jpg", "Turno de Hannah Arendt en la sesión real: «En 1991, la disolución de la URSS dejó a Ucrania como Estado independiente sin que el nuevo marco de seguridad quedara del todo resuelto. Hoy, como entonces, las grandes potencias discuten qué fronteras y qué garantías valen para la región»", "Antes: el turno de Arendt"),
@@ -730,9 +730,20 @@ P.append(dict(
 BY["didakora"] = P[-1]
 
 # ---------------------------------------------------------------- PRUEBA (rama mejoras-2026-11): fichas con el marco del diseño instruccional
-# Las cuatro cajas pasan a llamarse «Audiencia y contexto» y, tras «La necesidad», va «Enfoque»: el marco y dónde se ve en
-# el proyecto (marcos deducidos de los textos de cada ficha y aprobados por Jorge el 10-11-2026). De momento, solo Cazadores.
+# Tras «La necesidad» va «Enfoque»: el marco y dónde se ve en el proyecto (marcos deducidos de los textos de cada ficha y
+# aprobados por Jorge el 10-11-2026). Las cuatro cajas, sin título: se sobreentiende (Jorge).
 ENFOQUE = {
+    "consejo-de-clio": dict(
+        intro="Cómo lo diseñé y qué idea de aprendizaje hay detrás. Cada punto se ve en el proyecto.",
+        marcos=[("SAM (aproximaciones sucesivas)", "No lo diseñé entero de una vez. Hice un prototipo, lo probé con noticias reales y lo fui ajustando: amplié el equipo de cuatro a seis y descarté que leyera enlaces."),
+                ("Aprendizaje dialógico", "Sócrates propone tres preguntas abiertas sin dar la respuesta. La sesión termina en un debate, no en un resumen."),
+                ("Continuidad y cambio", "Hannah Arendt compara la noticia con el pasado: qué se repite y qué ha cambiado. Es uno de los conceptos del pensamiento histórico de Peter Seixas.")],
+    ),
+    "didakora": dict(
+        intro="Cómo lo diseñé. Cada fase se ve en el proyecto.",
+        marcos=[("ADDIE", "Análisis: en dos años muchas herramientas habían cerrado. Diseño: diez categorías y una ficha igual para todas. Desarrollo: la web con buscador. Evaluación: cada ficha revisada con sus fuentes y fechada."),
+                ("Un ciclo que vuelve a empezar", "La evaluación del repositorio de 2024 es el análisis de Didákora. El Monasterio mantiene ese ciclo: propone cambios y yo apruebo cada uno.")],
+    ),
     "cazadores-de-bulos": dict(
         intro="Tres ideas sobre cómo se aprende. Cada una está en un paso concreto de la actividad.",
         marcos=[("Práctica de recuperación", "Primero buscan los errores de memoria y después con el libro y el atlas. Recordar antes de consultar afianza lo estudiado."),
