@@ -81,7 +81,18 @@ window.PROYECTOS = {
   "lab": "Ficha de trabajo · Cazadores de bulos históricos",
   "titulo": "Cazadores de bulos históricos",
   "sub": "Actividad para repasar y desarrollar pensamiento crítico.",
-  "afirmar": []
+  "afirmar": [
+   [
+    "Lista para usar",
+    "#F2A196",
+    "El PDF de cuatro páginas: guía docente, texto con los nueve errores, hoja de registro y solucionario con rúbrica."
+   ],
+   [
+    "Pendiente",
+    "#B8C2DE",
+    "Llevarla a clase y anotar cuántos errores encuentra cada grupo."
+   ]
+  ]
  },
  "la-ia-tambien-miente": {
   "lab": "Ficha de trabajo · La IA también miente",

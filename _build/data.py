@@ -728,3 +728,18 @@ P.append(dict(
     related=["repositorio-digital", "monasterio-didakora", "audita-tu-programacion"],
 ))
 BY["didakora"] = P[-1]
+
+# ---------------------------------------------------------------- PRUEBA (rama mejoras-2026-11): fichas con el marco del diseño instruccional
+# Las cuatro cajas pasan a llamarse «Audiencia y contexto» y, tras «La necesidad», va «Enfoque»: el marco y dónde se ve en
+# el proyecto (marcos deducidos de los textos de cada ficha y aprobados por Jorge el 10-11-2026). De momento, solo Cazadores.
+ENFOQUE = {
+    "cazadores-de-bulos": dict(
+        intro="Tres ideas sobre cómo se aprende. Cada una está en un paso concreto de la actividad.",
+        marcos=[("Práctica de recuperación", "Primero buscan los errores de memoria y después con el libro y el atlas. Recordar antes de consultar afianza lo estudiado."),
+                ("Trabajo con evidencias", "Un error solo cuenta si dicen dónde lo han comprobado. Es uno de los conceptos del pensamiento histórico de Peter Seixas."),
+                ("Aprendizaje cooperativo", "Cazan en parejas o grupos de 3 y terminan con una puesta en común.")],
+    ),
+}
+BY["cazadores-de-bulos"]["sections"].append(("Lo que puedo afirmar",
+    '<div class="status"><div class="s-exp"><span class="st-l exp">Lista para usar</span><p>El PDF de cuatro páginas: guía docente, texto con los nueve errores, hoja de registro y solucionario con rúbrica.</p></div>'
+    '<div class="s-pend"><span class="st-l pend">Pendiente</span><p>Llevarla a clase y anotar cuántos errores encuentra cada grupo.</p></div></div>'))

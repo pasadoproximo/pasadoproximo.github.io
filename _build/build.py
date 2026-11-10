@@ -7,7 +7,7 @@ de _build/source_old.html (la portada anterior), para no duplicar el código.
 """
 import os, re, html, sys
 sys.path.insert(0, os.path.dirname(__file__))
-from data import P, BY, CATS, FEATURED, ICON_EXT, ICON_DL, PAGINA
+from data import P, BY, CATS, FEATURED, ICON_EXT, ICON_DL, PAGINA, ENFOQUE
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = open(os.path.join(ROOT, "_build/source_old.html"), encoding="utf-8").read()
@@ -428,7 +428,7 @@ def project(p):
 # El porfolio como curso de cinco lecciones. Marcado y estilos copiados de las maquetas del brief
 # (1-home.html … 5-contacto.html): las reglas comunes en assets/curso.css, el resto en línea como en ellas.
 # Lo anterior (home(), index(), project()) se conserva para poder recuperar piezas.
-CURSOV = "49"
+CURSOV = "50"
 FONTS_C = '''<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap">'''
@@ -535,8 +535,19 @@ def leccion5_c():
   </div>'''
 
 
+# Estado de un proyecto (prueba del 10-11-2026): el punto solo dice en qué punto está, con cuatro valores fijos.
+# Verde y lleno = funciona. Gris y hueco = aún no (colores de la paleta: el gris es el de «Pendiente»).
+ESTADOS_OK = ("En uso", "Comprobado")
+ESTADOS = ESTADOS_OK + ("Lista para usar", "Pendiente de pilotar", "En construcción")
+
+
+def estado_c(t):
+    assert t in ESTADOS, t
+    return f'<span class="estado{"" if t in ESTADOS_OK else " pend"}"><i></i>{t}</span>'
+
+
 def home_c():
-    li = 'style="display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid #E1E6F0'
+    li ='style="display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid #E1E6F0'
     paso = 'class="paso" style="border:1px solid #9FB3FF;padding:18px;display:flex;flex-direction:column;gap:8px"'
     paso_n = 'style="font-family:\'Bricolage Grotesque\';font-size:30px;color:#9FB3FF"'
     paso_p = 'style="margin:0;font-size:15px;color:#E6EBF8"'
@@ -566,10 +577,10 @@ def home_c():
     <h2 class="serif" style="font-size:44px;margin-bottom:18px">Cuatro trabajos, uno por tipo</h2>
     <p class="obj"><b>Objetivo:</b> al terminar esta lección podrás decir qué tipo de material sé hacer y en qué estado está cada uno.</p>
     <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:28px;padding-right:6px">
-      <a class="ficha" href="/proyectos/didakora/"><span class="tipo">Recurso</span><h3>Didákora</h3><p>120 herramientas digitales revisadas a mano, con ficha y fecha.</p><span class="estado"><i></i>En uso</span></a>
-      <a class="ficha" href="/proyectos/consejo-de-clio/"><span class="tipo">Herramienta</span><h3>El Consejo de Clío</h3><p>Seis agentes preparan la sesión y el docente la contrasta.</p><span class="estado"><i></i>Comprobado</span></a>
-      <a class="ficha" href="/proyectos/cazadores-de-bulos/"><span class="tipo">Actividad</span><h3>Cazadores de bulos históricos</h3><p>Nueve errores escondidos en un texto sobre Málaga en 1937.</p><span class="estado"><i></i>4.º ESO</span></a>
-      <div class="ficha"><span class="tipo">Curso</span><span class="obra">En construcción</span><h3>Verifica lo que dice la IA</h3><p>Tres lecciones y una rutina de cinco minutos para clase.</p><span class="estado"><i></i>Rise y Storyline</span></div>
+      <a class="ficha" href="/proyectos/didakora/"><span class="tipo">Recurso · Docentes</span><h3>Didákora</h3><p>120 herramientas digitales revisadas a mano, con ficha y fecha.</p>{estado_c("En uso")}</a>
+      <a class="ficha" href="/proyectos/consejo-de-clio/"><span class="tipo">Herramienta · Docentes</span><h3>El Consejo de Clío</h3><p>Seis agentes preparan la sesión y el docente la contrasta.</p>{estado_c("Comprobado")}</a>
+      <a class="ficha" href="/proyectos/cazadores-de-bulos/"><span class="tipo">Actividad · 4.º ESO y 2.º Bach.</span><h3>Cazadores de bulos históricos</h3><p>Nueve errores escondidos en un texto sobre Málaga en 1937.</p>{estado_c("Lista para usar")}</a>
+      <div class="ficha"><span class="tipo">Curso · Rise y Storyline</span><h3>Verifica lo que dice la IA</h3><p>Tres lecciones y una rutina de cinco minutos para clase.</p>{estado_c("En construcción")}</div>
     </div>
     <div class="next" style="justify-content:space-between;align-items:center"><a href="/proyectos/" style="font-weight:700;border-bottom:2px solid #A3322A;text-decoration:none;padding-bottom:2px">Ver el resto de proyectos</a><a class="btn" href="#leccion-3">Siguiente: la actividad</a></div>
   </div>
@@ -628,12 +639,13 @@ def home_c():
 # y la tabla va de la más reciente a la más antigua, como dice su subtítulo.
 FICHA_LISTA = [
     # (slug o URL, categoría, tipo, título, descripción, mi parte, estado)
-    (None, "profesorado", "Curso", "Verifica lo que dice la IA", "Tres lecciones en Rise y una ramificación en Storyline. SCORM descargable.", "", "Demo sin login"),  # sin enlace hasta que el curso exista: entonces, su URL en vez de None
-    ("didakora", "profesorado", "Recurso", "Didákora", "120 herramientas revisadas a mano, con ficha y fecha.", "", "En uso"),
-    ("consejo-de-clio", "herramientas", "Herramienta", "El Consejo de Clío", "Seis agentes preparan la sesión y el docente la contrasta.", "Diseño de los roles e instrucciones", "Comprobado"),
-    ("asistente-gpt-2eso", "herramientas", "Herramienta", "Asistente de IA para 2.º ESO", "Un GPT que guía sin resolver y cita la unidad.", "Configuración, materiales y pruebas", "Pendiente de pilotar"),
-    ("monasterio-didakora", "herramientas", "Proceso", "Mantenimiento con agentes", "Ocho agentes proponen cambios en Didákora. Yo apruebo cada uno.", "Diseño del equipo y aprobación de cada cambio", "18 cambios en 5 ciclos"),
-    ("cazadores-de-bulos", "aula", "Actividad", "Cazadores de bulos históricos", "Nueve errores escondidos en un texto sobre Málaga en 1937.", "", "4.º ESO"),
+    # estado: solo los de ESTADOS (prueba del 10-11-2026). Nivel, herramienta o cifras van en el tipo.
+    (None, "profesorado", "Curso · Rise y Storyline", "Verifica lo que dice la IA", "Tres lecciones en Rise y una ramificación en Storyline. SCORM descargable.", "", "En construcción"),  # sin enlace hasta que el curso exista: entonces, su URL en vez de None
+    ("didakora", "profesorado", "Recurso · Docentes", "Didákora", "120 herramientas revisadas a mano, con ficha y fecha.", "", "En uso"),
+    ("consejo-de-clio", "herramientas", "Herramienta · Docentes", "El Consejo de Clío", "Seis agentes preparan la sesión y el docente la contrasta.", "Diseño de los roles e instrucciones", "Comprobado"),
+    ("asistente-gpt-2eso", "herramientas", "Herramienta · 2.º ESO", "Asistente de IA para 2.º ESO", "Un GPT que guía sin resolver y cita la unidad.", "Configuración, materiales y pruebas", "Pendiente de pilotar"),
+    ("monasterio-didakora", "herramientas", "Proceso · 18 cambios en 5 ciclos", "Mantenimiento con agentes", "Ocho agentes proponen cambios en Didákora. Yo apruebo cada uno.", "Diseño del equipo y aprobación de cada cambio", "En uso"),
+    ("cazadores-de-bulos", "aula", "Actividad · 4.º ESO y 2.º Bach.", "Cazadores de bulos históricos", "Nueve errores escondidos en un texto sobre Málaga en 1937.", "", "Lista para usar"),
 ]
 TABLA_LISTA = [
     # (slug, categoría, título, tipo, herramienta, año), en el orden de la maqueta
@@ -656,9 +668,8 @@ def lista_c():
     for s, cat, tipo, tit, desc, mi, est in FICHA_LISTA:
         # sin «Mi parte» en la tarjeta: se ve al entrar en la ficha (Jorge, 25-10-2026); el texto se conserva en FICHA_LISTA
         # sin enlace = aún no existe: etiqueta «En construcción» (Jorge, 26-10-2026)
-        obra = '' if s else '<span class="obra">En construcción</span>'
-        dentro = (f'<span class="tipo">{tipo}</span>{obra}<h3>{tit}</h3><p>{desc}</p>'
-                  + f'<span class="estado"><i></i>{est}</span>')
+        # «En construcción» ya va en el estado: sin la etiqueta aparte (prueba del 10-11-2026)
+        dentro = f'<span class="tipo">{tipo}</span><h3>{tit}</h3><p>{desc}</p>{estado_c(est)}'
         fichas.append(f'<a class="ficha" data-cat="{cat}" href="{enlace(s)}">{dentro}</a>' if s else f'<div class="ficha" data-cat="{cat}">{dentro}</div>')
     tabla = sorted(TABLA_LISTA, key=lambda f: -int(f[5]))  # orden cronológico, de lo más reciente a lo más antiguo
     filas = "".join(f'<tr data-cat="{cat}"><td><a href="{url(BY[s])}">{tit}</a></td><td>{tipo}</td><td>{herr}</td><td>{ano}</td></tr>'
@@ -869,6 +880,7 @@ def sobre_c():
   <ul class="herrs">
     {herramientas_c()}
   </ul>
+  <p class="k" style="margin:0">También uso: Moodle (aula virtual).</p>  <!-- sin proyecto aún: cuando Verifica esté en Moodle, pasa a HERRAMIENTAS_C con su enlace (Jorge, 10-11-2026) -->
 </section>
 <section class="wrap" style="padding:40px 40px 0"><div class="next"><a class="btn" href="/#leccion-2">Siguiente: lección 2, los trabajos</a></div></section>
 </main>
@@ -991,7 +1003,7 @@ def orden_fichas():
 
 def ficha_auto(p):
     slug = p["slug"]
-    tipos = {s_: t for s_, _, t, *_ in FICHA_LISTA if s_}
+    tipos = {s_: t.split(" · ")[0] for s_, _, t, *_ in FICHA_LISTA if s_}  # en la ficha, solo el tipo, sin nivel ni cifra
     tipos.update({s_: t for s_, _, _, t, *_ in TABLA_LISTA})
     tipo = tipos.get(slug) or TIPO_EXTRA.get(slug) or p["tags"][0]
     titulo = re.sub("<[^>]+>", "", p.get("h1", p["title"]))
@@ -1074,6 +1086,15 @@ def ficha_auto(p):
         bloque_nec = (f'\n<section class="wrap" style="padding:56px 40px 0;display:flex;flex-direction:column;gap:18px">'
                       f'<div class="rule"><h2 class="serif" style="font-size:36px;font-weight:700">La necesidad</h2></div>'
                       f'<div class="nec2" style="display:grid;grid-template-columns:{"1fr 1fr" if filas else "1fr"};gap:60px"><div>{parrafos}</div>{der}</div></section>')
+    # «Enfoque» (prueba del 10-11-2026): el marco y dónde se ve, con el formato de «La necesidad»
+    enf = ENFOQUE.get(slug)
+    if enf:
+        filas_e = "".join(f'<div class="step"><b>{a}</b><span>{b}</span></div>' for a, b in enf["marcos"])
+        bloque_nec += (f'\n<section class="wrap" style="padding:56px 40px 0;display:flex;flex-direction:column;gap:18px">'
+                       f'<div class="rule"><h2 class="serif" style="font-size:36px;font-weight:700">Enfoque</h2></div>'
+                       f'<div class="nec2" style="display:grid;grid-template-columns:1fr 1fr;gap:60px"><div><p style="margin:0">{enf["intro"]}</p></div><div>{filas_e}</div></div></section>')
+    tit_facts = ('<div class="rule" style="grid-column:1/-1"><h2 class="serif" style="font-size:36px;font-weight:700">Audiencia y contexto</h2></div>'
+                 if enf else "")
     pie_cuerpo = "".join(render_section(x) for x in secs) + (render_section(afirmar) if afirmar else "")
     lista = orden_fichas()
     i = [s_ for s_, _ in lista].index(slug)
@@ -1089,7 +1110,7 @@ def ficha_auto(p):
   </div>
 </section>
 <section class="wrap" style="padding:36px 40px 0;display:grid;grid-template-columns:repeat({max(len(meta), 1)},1fr);gap:14px">
-  {facts}
+  {tit_facts}{facts}
 </section>{bloque_nec}
 {f'<div class="wrap pbody-c">{bloque_visual}</div>' if bloque_visual.strip() else ""}{hice}
 <div class="wrap pbody-c{' caso' if p.get('kind') == 'caso' else ''}">{pie_cuerpo}
