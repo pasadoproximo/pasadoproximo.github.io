@@ -27,6 +27,22 @@ Lo anterior queda en `_antes/`, en `main` y en las ramas `rediseno-2026-10-inten
   el proyecto a `PAGINA`. Sin bloque visual propio (llevan `<!-- TODO visual -->`): Monasterio (su vídeo está en «Cómo
   funciona»), Asistente, Repositorio digital y e-Portfolio: ya tienen vídeo con la plantilla (`VIDEO_FICHA`, `ficha.webm`); el
   vídeo antiguo del Monasterio (con música) sale de «Cómo funciona». `project()` queda como plantilla anterior.
+- **Estados de los proyectos (Jorge, 10-11-2026).** El punto de las tarjetas (portada y /proyectos/) solo dice en qué punto
+  está el proyecto, con valores fijos (`ESTADOS` y `estado_c()` en `build.py`): «En uso» y «Comprobado» en verde con el punto
+  lleno, «Lista para usar», «Pendiente de pilotar» y «En construcción» en gris `#5A6480` con el punto hueco (sin amarillo: no
+  está en la paleta). Nivel, herramienta o cifras van en la etiqueta roja («Actividad · 4.º ESO y 2.º Bach.»). Sin la
+  etiqueta suelta «En construcción». «En uso» solo si se ha usado de verdad: Cazadores y el Consejo no se han llevado a clase
+  (Cazadores = «Lista para usar»; en la ficha del Consejo, «Publicado» en vez de «En uso»). El vídeo del Consejo aún dice
+  «En uso» en su cierre: regrabarlo cuando se pueda.
+- **«Enfoque» en las fichas (Jorge, 10-11-2026).** Tras «La necesidad», con su mismo formato: el marco de diseño o la idea de
+  aprendizaje y **dónde se ve en el proyecto** (`ENFOQUE` en `data.py`, `enfoque_c()` en `build.py`). Cazadores: práctica de
+  recuperación, trabajo con evidencias (Seixas) y cooperativo. Consejo: SAM, aprendizaje dialógico y continuidad y cambio.
+  Didákora: ADDIE (una fase por línea: el texto como lista) y el ciclo que vuelve a empezar. Marcos deducidos de los textos
+  de cada ficha y aprobados por Jorge: no añadir marcos que no se vean en el proyecto. Las cuatro cajas van sin título
+  («Audiencia y contexto» se probó y Jorge lo quitó). Cazadores tiene «Lo que puedo afirmar» (Lista para usar / Pendiente).
+  Sin guiones ni storyboards (no existen) ni métricas inventadas. «Verifica lo que dice la IA» tendrá ficha cuando exista el
+  curso: la idea es subir su SCORM a Moodle (MoodleCloud para una demo pública). Hasta entonces, en Sobre mí, «También uso:
+  Moodle (aula virtual)» bajo «Con qué trabajo». Después, Moodle pasa a `HERRAMIENTAS_C` con su enlace.
 - Pie: solo la línea «© 2026 Jorge Delgado Aguilera · Campanillas, Málaga» con el estilo de la maqueta (sin «¿Hablamos?»). En la
   portada y en Contacto, el guiño «Curso completado al 100 % · Ya sabes qué hago».
 - Formulario «Contacta»: Formspree, ID `mljjerlq` (cuenta de Jorge).
