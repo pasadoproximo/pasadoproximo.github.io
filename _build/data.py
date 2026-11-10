@@ -741,7 +741,9 @@ ENFOQUE = {
     ),
     "didakora": dict(
         intro="Cómo lo diseñé. Cada fase se ve en el proyecto.",
-        marcos=[("ADDIE", "Análisis: en dos años muchas herramientas habían cerrado. Diseño: diez categorías y una ficha igual para todas. Desarrollo: la web con buscador. Evaluación: cada ficha revisada con sus fuentes y fechada."),
+        # una lista = cada fase en su línea (Jorge, 10-11-2026: «para que se lea mejor»)
+        marcos=[("ADDIE", ["<strong style='color:#061033'>Análisis:</strong> en dos años muchas herramientas habían cerrado.", "<strong style='color:#061033'>Diseño:</strong> diez categorías y una ficha igual para todas.",
+                           "<strong style='color:#061033'>Desarrollo:</strong> la web con buscador.", "<strong style='color:#061033'>Evaluación:</strong> cada ficha revisada con sus fuentes y fechada."]),
                 ("Un ciclo que vuelve a empezar", "La evaluación del repositorio de 2024 es el análisis de Didákora. El Monasterio mantiene ese ciclo: propone cambios y yo apruebo cada uno.")],
     ),
     "cazadores-de-bulos": dict(

@@ -1006,7 +1006,11 @@ def enfoque_c(slug):
     enf = ENFOQUE.get(slug)
     if not enf:
         return ""
-    filas = "".join(f'<div class="step"><b>{a}</b><span>{b}</span></div>' for a, b in enf["marcos"])
+    def texto(b):  # una lista: cada parte en su línea, como párrafos cortos
+        if isinstance(b, str):
+            return b
+        return "".join(f'<span style="display:block{";margin-top:8px" if i else ""}">{x}</span>' for i, x in enumerate(b))
+    filas = "".join(f'<div class="step"><b>{a}</b><span>{texto(b)}</span></div>' for a, b in enf["marcos"])
     return (f'\n<section class="wrap" style="padding:56px 40px 0;display:flex;flex-direction:column;gap:18px">'
             f'<div class="rule"><h2 class="serif" style="font-size:36px;font-weight:700">Enfoque</h2></div>'
             f'<div class="nec2" style="display:grid;grid-template-columns:1fr 1fr;gap:60px"><div><p style="margin:0">{enf["intro"]}</p></div><div>{filas}</div></div></section>')
