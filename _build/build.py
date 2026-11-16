@@ -12,6 +12,8 @@ from data import P, BY, CATS, FEATURED, ICON_EXT, ICON_DL, PAGINA, ENFOQUE
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = open(os.path.join(ROOT, "_build/source_old.html"), encoding="utf-8").read()
 SITE = "https://pasadoproximo.github.io"
+# Contador de visitas de Jorge (GoatCounter, sin cookies; el mismo que Didákora). No cuenta en local.
+GOATCOUNTER = '<script data-goatcounter="https://pasadoproximo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
 
 
 def balanced(t, start, tag="div"):
@@ -103,6 +105,7 @@ def head(title, desc, path, og="/assets/og.jpg"):
 {FAVICON}
 {FONTS}
 <link rel="stylesheet" href="/assets/site.css?v={CSSV}">
+{GOATCOUNTER}
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -455,6 +458,7 @@ def head_c(title, desc, path, og="/assets/og.jpg", pagina=""):
 {FAVICON}
 {FONTS_C}
 <link rel="stylesheet" href="/assets/curso.css?v={CURSOV}">
+{GOATCOUNTER}
 </head><body{f' class="{pagina}"' if pagina else ""}>
 <a class="skip" href="#contenido">Saltar al contenido</a>'''
 
