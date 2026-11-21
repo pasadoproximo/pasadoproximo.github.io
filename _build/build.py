@@ -123,7 +123,7 @@ def topbar(active=""):
   <nav aria-label="Principal">
    {a("/proyectos/", "Proyectos", "proyectos").replace("<a ", "<a class=\"nav-key\" ",1)}
    {a("/#sobre-mi", "Sobre mí", "sobre")}
-   {a("/didakora/", "Didákora", "herr")}
+   {a("https://didakora.es/", "Didákora", "herr")}
    <a class="cv" href="/assets/pdf/CV-Jorge-Delgado-Aguilera.pdf" download aria-label="Descargar CV (PDF)">CV <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
    <a class="hire" href="#contacto">Contacto</a>
   </nav>
@@ -1181,7 +1181,7 @@ def sitemap():
         + "".join(f"<url><loc>{SITE}{r}</loc></url>{NL}" for r in rutas) + "</urlset>" + NL)
     open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8", newline="\n").write(
         '<?xml version="1.0" encoding="UTF-8"?>' + NL + '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + NL
-        + "".join(f"<sitemap><loc>{SITE}{m}</loc></sitemap>{NL}" for m in ["/sitemap-porfolio.xml", "/didakora/sitemap.xml"])
+        + "".join(f"<sitemap><loc>{SITE}{m}</loc></sitemap>{NL}" for m in ["/sitemap-porfolio.xml"])
         + "</sitemapindex>" + NL)
     open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8", newline="\n").write(
         f"User-agent: *{NL}Allow: /{NL}{NL}Sitemap: {SITE}/sitemap.xml{NL}")

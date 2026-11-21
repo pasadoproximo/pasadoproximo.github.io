@@ -459,7 +459,7 @@ P.append(dict(
           ("Tipo", "Web de recursos y autoformación"),
           ("Herramientas", "Google Sites (2024) · Web propia (2026)"),
           ("Reconocimiento", "Presentada por el centro en Braining 2025")],
-    links=[("Abrir Didákora", "https://pasadoproximo.github.io/didakora/", "ext"),
+    links=[("Abrir Didákora", "https://didakora.es/", "ext"),
            ("Ver el repositorio original", "https://sites.google.com/view/repositorio-digital-docente-cc/inicio", "ext")],
     sections=[
         ("La necesidad", """
@@ -683,7 +683,7 @@ for _x in BY["repositorio-digital"]["sections"]:
     if isinstance(_x, dict) and _x.get("title") == "Mantenerlo al día":
         _DIDAKORA_ANTES = _x["after"]  # lo de Didákora pasa a su propia ficha (abajo)
         _x["after"] = ('<p class="dk-botones" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px">'
-                       '<a class="btn" href="/didakora/">Abrir Didákora</a>'
+                       '<a class="btn" href="https://didakora.es/">Abrir Didákora</a>'
                        '<a class="btn o" href="/proyectos/monasterio-didakora/">Ver el Monasterio</a></p>')
 
 
@@ -711,7 +711,7 @@ P.append(dict(
     lede="120 herramientas digitales para docentes, revisadas a mano, con su ficha y su fecha.",
     meta=[("Para quién", "Docentes de Infantil, Primaria y Secundaria y Bachillerato"), ("Tipo", "Web de recursos"),
           ("Herramientas", "Web propia"), ("Estado", "Publicada · actualizada en octubre de 2026")],
-    links=[("Abrir Didákora", "https://pasadoproximo.github.io/didakora/", "ext"), ("Ver el Monasterio", "/proyectos/monasterio-didakora/", "int")],
+    links=[("Abrir Didákora", "https://didakora.es/", "ext"), ("Ver el Monasterio", "/proyectos/monasterio-didakora/", "int")],
     sections=[
         ("La necesidad", '<p class="psub">La tecnología educativa evoluciona muy rápido. Dos años después, muchas herramientas habían cerrado o cambiado. '
                          'Didákora es la actualización del <a href="/proyectos/repositorio-digital/">repositorio digital</a> que creé en 2024 para el Colegio Cerrado de Calderón, que el centro presentó '

@@ -87,16 +87,16 @@ Lo anterior queda en `_antes/`, en `main` y en las ramas `rediseno-2026-10-inten
 - `assets/site.css`, `assets/site.js` → estilos y scripts comunes. Si cambian, subir `CSSV` en `build.py`
   (rompe la caché del navegador).
 - `herramientas/` → la antigua «Caja de herramientas digitales», que en octubre de 2026 pasó a ser **Didákora**, una web propia
-  (repo `pasadoproximo/didakora` → https://pasadoproximo.github.io/didakora/, con su propio CLAUDE.md). Aquí solo quedan:
+  (repo `pasadoproximo/didakora` → https://didakora.es desde el 21-11-2026, antes pasadoproximo.github.io/didakora/; con su propio CLAUDE.md). Aquí solo quedan:
   `herramientas/index.html`, que redirige a Didákora (con `#id` lleva a la ficha y con `?q=` a la búsqueda), y
   `herramientas/logos/`, que usa la página del Repositorio digital (y `tools.js`, ya sin uso, como copia de los datos de 2026). No editar la caja aquí.
-- El menú enlaza a «Didákora» (`/didakora/`). La página del Repositorio digital explica el paso de 2024 a Didákora con un vídeo real
+- El menú y los botones «Abrir Didákora» enlazan a https://didakora.es/ (dominio propio desde el 21-11-2026). La página del Repositorio digital explica el paso de 2024 a Didákora con un vídeo real
   de la web (`assets/proyectos/repositorio-digital/didakora.webm` + póster `didakora-video.jpg`, 34 s, sin sonido, en bucle,
   con botón de pausa; no arranca si el sistema pide reducir el movimiento). Si Didákora cambia mucho, regrabarlo con
   `_build/grabar_video.js` (Playwright + Chrome, con Didákora servida en el 8020; las instrucciones están al principio del script) y subir el `?v=` en `data.py`.
 - `apps/` → el Mapa de relieves y El bombo, recuperados de claude.ai y alojados aquí (no dependen de Claude).
 - `anterior/` → copia de la portada antigua (sin indexar). No tocar.
-- `sitemap.xml` (índice: el del porfolio y el de Didákora), `sitemap-porfolio.xml` y `robots.txt` → generados por `build.py`
+- `sitemap.xml` (índice: solo el del porfolio; Didákora tiene su sitemap y su robots.txt en didakora.es), `sitemap-porfolio.xml` y `robots.txt` → generados por `build.py`
   (`sitemap()`). El Consejo de Clío no entra: es otro repo y no se enlaza.
 - `_build/cv.html` → fuente del CV. Para regenerar el PDF: Chrome headless con `--print-to-pdf` (comando al inicio del archivo).
 - `assets/pdf/` → materiales descargables y el CV. `assets/proyectos/<slug>/` → capturas reales de cada proyecto.
