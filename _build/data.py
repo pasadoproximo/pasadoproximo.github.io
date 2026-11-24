@@ -707,10 +707,10 @@ _TABLA = _añade(_TABLA, "<s>Freepik</s>", _old("/herramientas/logos/cospaces.pn
 _TABLA = _añade(_TABLA, "Con su nombre actual", _new("/assets/tools/delightex.png", "Delightex Edu"))
 P.append(dict(
     slug="didakora", cat="profesorado", year="2026", title="Didákora", tags=["Web de recursos", "Docentes"], kind="caso",
-    card="120 herramientas digitales para docentes, revisadas a mano.",
-    lede="120 herramientas digitales para docentes, revisadas a mano, con su ficha y su fecha.",
+    card="136 herramientas digitales para docentes, revisadas a mano.",
+    lede="136 herramientas digitales para docentes, revisadas a mano, con su ficha y su fecha.",
     meta=[("Para quién", "Docentes de Infantil, Primaria y Secundaria y Bachillerato"), ("Tipo", "Web de recursos"),
-          ("Herramientas", "Web propia"), ("Estado", "Publicada · actualizada en octubre de 2026")],
+          ("Herramientas", "Web propia"), ("Estado", "Publicada · actualizada en noviembre de 2026")],
     links=[("Abrir Didákora", "https://didakora.es/", "ext"), ("Ver el Monasterio", "/proyectos/monasterio-didakora/", "int")],
     sections=[
         ("La necesidad", '<p class="psub">La tecnología educativa evoluciona muy rápido. Dos años después, muchas herramientas habían cerrado o cambiado. '
@@ -721,7 +721,7 @@ P.append(dict(
                          '<li><b>Para qué lo hice</b><span>Para ofrecer un recurso que agilice la búsqueda de herramientas digitales y aportar mi conocimiento sobre ellas.</span></li></ul>'),
         ("Cómo funciona", _ASI),
         ("Qué cambió desde 2024", _TABLA),
-        ("Lo que puedo afirmar", '<div class="status"><div class="s-ok"><span class="st-l ok">Comprobado</span><p>Las 120 fichas están revisadas a mano y fechadas: octubre de 2026.</p></div>'
+        ("Lo que puedo afirmar", '<div class="status"><div class="s-ok"><span class="st-l ok">Comprobado</span><p>Las 136 fichas están revisadas a mano y fechadas: noviembre de 2026.</p></div>'
                                  '<div class="s-exp"><span class="st-l exp">En uso</span><p>Publicada y abierta a cualquier docente, sin registro.</p></div>'
                                  '<div class="s-pend"><span class="st-l pend">Pendiente</span><p>Medir cuánto se usa: todavía no tengo datos de visitas.</p></div></div>'),
     ],
