@@ -178,12 +178,12 @@ window.PROYECTOS = {
  "didakora": {
   "lab": "Ficha de trabajo · Didákora",
   "titulo": "Didákora",
-  "sub": "136 herramientas digitales para docentes, revisadas a mano, con su ficha y su fecha.",
+  "sub": "150 herramientas digitales para docentes, revisadas a mano, con su ficha y su fecha.",
   "afirmar": [
    [
     "Comprobado",
     "#A8C686",
-    "Las 136 fichas están revisadas a mano y fechadas: noviembre de 2026."
+    "Las 150 fichas están revisadas a mano y fechadas: noviembre de 2026."
    ],
    [
     "En uso",
@@ -193,7 +193,7 @@ window.PROYECTOS = {
    [
     "Pendiente",
     "#B8C2DE",
-    "Medir cuánto se usa: todavía no tengo datos de visitas."
+    "Medir cuánto se usa: el contador de visitas lleva pocos días."
    ]
   ]
  }

@@ -71,7 +71,7 @@ const GUIONES = {
   // Didákora: portada con la autoría → buscar por lo que se quiere hacer → resultados → una ficha con su fecha y su fuente
   "didakora": async ({ cap, wait, frame, sc, page }) => {
     const fundido = async fn => { await page.evaluate(() => window.__fundido(true)); await wait(260); await fn(); await page.evaluate(() => window.__fundido(false)); };
-    await cap("La portada", "<b>120 herramientas</b>, revisadas a mano por mí"); await wait(3600);
+    await cap("La portada", "<b>135 herramientas</b>, revisadas a mano por mí"); await wait(3600);
     await cap("Buscar", "Por el nombre o <b>por lo que quieres hacer</b>");
     await frame.click("#hq"); await wait(300); await frame.type("#hq", "repasar", { delay: 140 }); await wait(700);
     await fundido(async () => { await Promise.all([frame.waitForNavigation({ waitUntil: "load" }), frame.press("#hq", "Enter")]); await wait(500); });

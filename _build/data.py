@@ -707,8 +707,8 @@ _TABLA = _añade(_TABLA, "<s>Freepik</s>", _old("/herramientas/logos/cospaces.pn
 _TABLA = _añade(_TABLA, "Con su nombre actual", _new("/assets/tools/delightex.png", "Delightex Edu"))
 P.append(dict(
     slug="didakora", cat="profesorado", year="2026", title="Didákora", tags=["Web de recursos", "Docentes"], kind="caso",
-    card="136 herramientas digitales para docentes, revisadas a mano.",
-    lede="136 herramientas digitales para docentes, revisadas a mano, con su ficha y su fecha.",
+    card="150 herramientas digitales para docentes, revisadas a mano.",
+    lede="150 herramientas digitales para docentes, revisadas a mano, con su ficha y su fecha.",
     meta=[("Para quién", "Docentes de Infantil, Primaria y Secundaria y Bachillerato"), ("Tipo", "Web de recursos"),
           ("Herramientas", "Web propia"), ("Estado", "Publicada · actualizada en noviembre de 2026")],
     links=[("Abrir Didákora", "https://didakora.es/", "ext"), ("Ver el Monasterio", "/proyectos/monasterio-didakora/", "int")],
@@ -720,10 +720,14 @@ P.append(dict(
                          '<li><b>Cómo lo hice</b><span>Sustituyendo lo que había cerrado y revisando cada ficha con sus fuentes oficiales.</span></li>'
                          '<li><b>Para qué lo hice</b><span>Para ofrecer un recurso que agilice la búsqueda de herramientas digitales y aportar mi conocimiento sobre ellas.</span></li></ul>'),
         ("Cómo funciona", _ASI),
+        ("Qué más tiene", '<ul class="needs"><li><b>Elige tu sesión</b><span>34 sesiones para llevar a clase, minuto a minuto. Cada una con su PDF y su rúbrica, con los criterios de evaluación del BOE.</span></li>'
+                          '<li><b>Comparar y colecciones</b><span>Dos o tres herramientas lado a lado. Y grupos para una situación, como el primer día de clase o un aula sin dispositivos.</span></li>'
+                          '<li><b>Semáforo de privacidad</b><span>Lo que dice la guía de protección de datos del INTEF sobre las herramientas.</span></li>'
+                          '<li><b>Mi caja</b><span>Cada docente guarda lo que usa en su navegador, sin registro. Puede compartirlo con un enlace.</span></li></ul>'),
         ("Qué cambió desde 2024", _TABLA),
-        ("Lo que puedo afirmar", '<div class="status"><div class="s-ok"><span class="st-l ok">Comprobado</span><p>Las 136 fichas están revisadas a mano y fechadas: noviembre de 2026.</p></div>'
+        ("Lo que puedo afirmar", '<div class="status"><div class="s-ok"><span class="st-l ok">Comprobado</span><p>Las 150 fichas están revisadas a mano y fechadas: noviembre de 2026.</p></div>'
                                  '<div class="s-exp"><span class="st-l exp">En uso</span><p>Publicada y abierta a cualquier docente, sin registro.</p></div>'
-                                 '<div class="s-pend"><span class="st-l pend">Pendiente</span><p>Medir cuánto se usa: todavía no tengo datos de visitas.</p></div></div>'),
+                                 '<div class="s-pend"><span class="st-l pend">Pendiente</span><p>Medir cuánto se usa: el contador de visitas lleva pocos días.</p></div></div>'),
     ],
     related=["repositorio-digital", "monasterio-didakora", "audita-tu-programacion"],
 ))

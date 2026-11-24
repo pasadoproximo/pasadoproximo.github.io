@@ -581,7 +581,7 @@ def home_c():
     <h2 class="serif" style="font-size:44px;margin-bottom:18px">Cuatro trabajos, uno por tipo</h2>
     <p class="obj"><b>Objetivo:</b> al terminar esta lección podrás decir qué tipo de material sé hacer y en qué estado está cada uno.</p>
     <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:28px;padding-right:6px">
-      <a class="ficha" href="/proyectos/didakora/"><span class="tipo">Recurso · Docentes</span><h3>Didákora</h3><p>136 herramientas digitales revisadas a mano, con ficha y fecha.</p>{estado_c("En uso")}</a>
+      <a class="ficha" href="/proyectos/didakora/"><span class="tipo">Recurso · Docentes</span><h3>Didákora</h3><p>150 herramientas digitales revisadas a mano, con ficha y fecha.</p>{estado_c("En uso")}</a>
       <a class="ficha" href="/proyectos/consejo-de-clio/"><span class="tipo">Herramienta · Docentes</span><h3>El Consejo de Clío</h3><p>Seis agentes preparan la sesión y el docente la contrasta.</p>{estado_c("Comprobado")}</a>
       <a class="ficha" href="/proyectos/cazadores-de-bulos/"><span class="tipo">Actividad · 4.º ESO y 2.º Bach.</span><h3>Cazadores de bulos históricos</h3><p>Nueve errores escondidos en un texto sobre Málaga en 1937.</p>{estado_c("Lista para usar")}</a>
       <div class="ficha"><span class="tipo">Curso · Rise y Storyline</span><h3>Verifica lo que dice la IA</h3><p>Tres lecciones y una rutina de cinco minutos para clase.</p>{estado_c("En construcción")}</div>
@@ -645,7 +645,7 @@ FICHA_LISTA = [
     # (slug o URL, categoría, tipo, título, descripción, mi parte, estado)
     # estado: solo los de ESTADOS (prueba del 10-11-2026). Nivel, herramienta o cifras van en el tipo.
     (None, "profesorado", "Curso · Rise y Storyline", "Verifica lo que dice la IA", "Tres lecciones en Rise y una ramificación en Storyline. SCORM descargable.", "", "En construcción"),  # sin enlace hasta que el curso exista: entonces, su URL en vez de None
-    ("didakora", "profesorado", "Recurso · Docentes", "Didákora", "136 herramientas revisadas a mano, con ficha y fecha.", "", "En uso"),
+    ("didakora", "profesorado", "Recurso · Docentes", "Didákora", "150 herramientas revisadas a mano, con ficha y fecha.", "", "En uso"),
     ("consejo-de-clio", "herramientas", "Herramienta · Docentes", "El Consejo de Clío", "Seis agentes preparan la sesión y el docente la contrasta.", "Diseño de los roles e instrucciones", "Comprobado"),
     ("asistente-gpt-2eso", "herramientas", "Herramienta · 2.º ESO", "Asistente de IA para 2.º ESO", "Un GPT que guía sin resolver y cita la unidad.", "Configuración, materiales y pruebas", "Pendiente de pilotar"),
     ("monasterio-didakora", "herramientas", "Proceso · 18 cambios en 5 ciclos", "Mantenimiento con agentes", "Ocho agentes proponen cambios en Didákora. Yo apruebo cada uno.", "Diseño del equipo y aprobación de cada cambio", "En uso"),
@@ -963,8 +963,9 @@ HICE = {
 }
 # Vídeos de las fichas sin bloque visual propio, grabados con la plantilla (_build/grabar_ficha.js): (vídeo, póster, descripción)
 VIDEO_FICHA = {
-    "didakora": ("/assets/proyectos/didakora/ficha.webm?v=1", "/assets/proyectos/didakora/ficha-poster.jpg?v=3",
-                 "Vídeo de Didákora: la portada con 120 herramientas revisadas a mano, una búsqueda por lo que se quiere hacer, los resultados y la ficha de NotebookLM con su fecha de revisión y su fuente oficial"),
+    "didakora": ("/assets/proyectos/didakora/ficha.webm?v=2", "/assets/proyectos/didakora/ficha-poster.jpg?v=4",
+                 "Vídeo de Didákora: la portada con 150 herramientas revisadas a mano, una búsqueda por lo que se quiere hacer, los resultados la ficha de NotebookLM con su fecha de revisión y su fuente oficial, las sesiones, el comparador, las colecciones, el semáforo de privacidad y Mi caja",
+                 "55 s"),
     "monasterio-didakora": ("/assets/proyectos/monasterio-didakora/ficha.webm?v=2", "/assets/proyectos/monasterio-didakora/ficha-poster.jpg?v=3",
                             "Vídeo, recreación con los datos reales de un ciclo y de un post. Toco la campana, Fray Gaspar busca novedades y Fray Anselmo prepara propuestas. Las apruebo en el tablón. Fray Bartolomé cambia la web y Fray Custodio la revisa. Toco la campanilla, Fray Tomás trae noticias, Fray Lucas escribe el post y Fray Isidoro propone tres miniaturas. En el Libro del Abad, el antes y el después",
                             "43 s"),
