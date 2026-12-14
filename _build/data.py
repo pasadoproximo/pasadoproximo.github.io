@@ -693,13 +693,11 @@ for _x in BY["repositorio-digital"]["sections"]:
 _i = _DIDAKORA_ANTES.index('<div class="caja-demo">'); _v = _DIDAKORA_ANTES.index('<div class="dk-video">'); _m = _DIDAKORA_ANTES.index('<div class="dk-mas">')
 _TABLA = _DIDAKORA_ANTES[:_i]
 _ASI = re.sub(r"<h3>Así es Didákora</h3>", "", _DIDAKORA_ANTES[_i:_v]) + "</div>"
-# La cita de Mauricio del Moral (Ejemplode), tras el párrafo de la búsqueda; con su permiso (Jorge, 14-12-2026)
-_CITA_MAU = ('<figure style="margin:20px 0 4px;padding:2px 0 2px 18px;border-left:3px solid #9FB3FF">'
+# La cita de Mauricio del Moral (Ejemplode), bajo las tarjetas de «Lo que puedo afirmar»; con su permiso (Jorge, 14-12-2026)
+_CITA_MAU = ('<figure style="margin:32px 0 0;padding:2px 0 2px 18px;border-left:3px solid #9FB3FF">'
              '<blockquote style="margin:0;font:italic 400 19px/1.45 \'Alegreya Sans\',sans-serif;color:#061033">«Me gustó que un profe pueda buscar según lo que quiere hacer en la sesión»</blockquote>'
              '<figcaption style="margin-top:6px;font-size:15px;line-height:1.4;color:#5A6480">Mauricio del Moral, creador de '
              '<a href="https://didakora.es/ejemplode/" rel="noopener" target="_blank" style="color:inherit">Ejemplode</a>, una de las herramientas de Didákora</figcaption></figure>')
-assert _ASI.count("</p>") >= 1
-_ASI = _ASI.replace("</p>", "</p>" + _CITA_MAU, 1)
 # La tabla, al día con la lista de cambios de Didákora (CHANGES de tools.js, octubre de 2026): Body Maps y Popplet,
 # retiradas, con su alternativa, y CoSpaces Edu, que ahora se llama Delightex Edu
 _old = lambda img, n: f'<span class="upd-old"><img src="{img}" alt="" width="24" height="24" loading="lazy"><s>{n}</s></span>'
@@ -734,7 +732,7 @@ P.append(dict(
         ("Qué cambió desde 2024", _TABLA),
         ("Lo que puedo afirmar", '<div class="status"><div class="s-ok"><span class="st-l ok">Comprobado</span><p>Las 206 fichas están revisadas a mano, cada una con su fecha.</p></div>'
                                  '<div class="s-exp"><span class="st-l exp">En uso</span><p>Publicada y abierta a cualquier docente, sin registro. Desde noviembre de 2026, 210 de sus páginas han salido en Google para 962 búsquedas distintas, de España a Argentina.</p></div>'
-                                 '<div class="s-pend"><span class="st-l pend">Pendiente</span><p>Medir cuántos docentes la usan cada mes: el contador de visitas lleva un mes.</p></div></div>'),
+                                 '<div class="s-pend"><span class="st-l pend">Pendiente</span><p>Medir cuántos docentes la usan cada mes: el contador de visitas lleva un mes.</p></div></div>' + _CITA_MAU),
     ],
     related=["repositorio-digital", "monasterio-didakora", "audita-tu-programacion"],
 ))
