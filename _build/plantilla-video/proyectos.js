@@ -178,22 +178,22 @@ window.PROYECTOS = {
  "didakora": {
   "lab": "Ficha de trabajo · Didákora",
   "titulo": "Didákora",
-  "sub": "150 herramientas digitales para docentes, revisadas a mano, con su ficha y su fecha.",
+  "sub": "206 herramientas digitales para docentes, revisadas a mano, con su ficha y su fecha.",
   "afirmar": [
    [
     "Comprobado",
     "#A8C686",
-    "Las 150 fichas están revisadas a mano y fechadas: noviembre de 2026."
+    "Las 206 fichas están revisadas a mano, cada una con su fecha."
    ],
    [
     "En uso",
     "#F2A196",
-    "Publicada y abierta a cualquier docente, sin registro."
+    "Publicada y abierta a cualquier docente, sin registro. Desde noviembre de 2026, 210 de sus páginas han salido en Google para 962 búsquedas distintas, de España a Argentina."
    ],
    [
     "Pendiente",
     "#B8C2DE",
-    "Medir cuánto se usa: el contador de visitas lleva pocos días."
+    "Medir cuántos docentes la usan cada mes: el contador de visitas lleva un mes."
    ]
   ]
  }

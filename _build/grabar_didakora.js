@@ -24,10 +24,6 @@ const CSS = "body{background:#061033!important}" +
   const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1, colorScheme: "light", reducedMotion: "no-preference" });
   await ctx.route("**/agentation-local.js", r => r.abort()); await ctx.route("**/gc.zgo.at/**", r => r.abort());
   const page = await ctx.newPage(); page.on("pageerror", e => console.log("ERROR", e.message));
-  await page.route("**/plantilla-video/proyectos.js*", async r => {  // textos del cierre al día aunque no se haya generado la web
-    let t = fs.readFileSync(path.join(__dirname, "plantilla-video", "proyectos.js"), "utf8");
-    await r.fulfill({ contentType: "text/javascript; charset=utf-8", body: t + `\n;(function(){var d=window.PROYECTOS.didakora;d.sub="150 herramientas digitales para docentes, revisadas a mano, con su ficha y su fecha.";d.afirmar=d.afirmar.map(function(a){return /13[56] fichas/.test(a[2])?[a[0],a[1],"Las 150 fichas están revisadas a mano y fechadas: noviembre de 2026."]:/datos de visitas/.test(a[2])?[a[0],a[1],"Medir cuánto se usa: el contador de visitas lleva pocos días."]:a})})();` });
-  });
   await page.route("**/plantilla-video/?*", async r => {
     let t = fs.readFileSync(path.join(__dirname, "plantilla-video", "index.html"), "utf8").replace('src: "../../../didakora/"', 'src: "/"');
     await r.fulfill({ contentType: "text/html; charset=utf-8", body: t });
@@ -49,7 +45,7 @@ const CSS = "body{background:#061033!important}" +
   };
   // las seis primeras escenas son las del vídeo de octubre (mismos planos y carteles); después, lo nuevo
   const guion = async () => {
-    await cap("La portada", "<b>150 herramientas</b>, revisadas a mano por mí"); await wait(2600); await foto();
+    await cap("La portada", "<b>206 herramientas</b>, revisadas a mano por mí"); await wait(2600); await foto();
     await cap("Buscar", "Por el nombre o <b>por lo que quieres hacer</b>");
     await frame.click("#hq"); await wait(200); await frame.type("#hq", "repasar", { delay: 120 }); await wait(500);
     await page.evaluate(() => window.__fundido(true)); await wait(260);
@@ -59,7 +55,7 @@ const CSS = "body{background:#061033!important}" +
     await sc(".fq", 1600, 90); await cap("Ficha rápida", "Etapa, dispositivos, cuenta y <b>la fecha de revisión</b>"); await wait(2400); await foto();
     await sc(0, 1200); await cap("Afirmaciones con fuente", "Lo que puede cambiar, <b>con su enlace oficial y la fecha</b>"); await wait(2500); await foto();
     // lo nuevo (noviembre de 2026)
-    await a("/sesion/"); await cap("Elige tu sesión", "<b>34 sesiones</b> para llevar a clase"); await wait(900); await sc(".xa", 1400, 90).catch(() => sc(300, 1400)); await wait(1500); await foto();
+    await a("/sesion/"); await cap("Elige tu sesión", "<b>38 sesiones</b>, por etapa y por objetivo"); await wait(900); await sc(".xa", 1400, 90).catch(() => sc(300, 1400)); await wait(1500); await foto();
     await a("/sesion/predice-y-comprueba-fracciones/"); await cap("Cada sesión", "Minuto a minuto y en PDF, <b>con su rúbrica</b>"); await wait(1200); await sc(".se-g", 1400, 90); await wait(1600); await foto();
     await a("/comparar/?c=kahoot,wayground"); await cap("Comparar", "Dos o tres herramientas, <b>lado a lado</b>"); await wait(900); await sc("#cp", 1400, 100); await wait(1700); await foto();
     await a("/colecciones/"); await cap("Colecciones", "Herramientas reunidas <b>para una necesidad</b>"); await wait(2600); await foto();
