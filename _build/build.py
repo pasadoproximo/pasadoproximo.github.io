@@ -12,8 +12,8 @@ from data import P, BY, CATS, FEATURED, ICON_EXT, ICON_DL, PAGINA, ENFOQUE
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = open(os.path.join(ROOT, "_build/source_old.html"), encoding="utf-8").read()
 SITE = "https://pasadoproximo.github.io"
-# Contador de visitas de Jorge (GoatCounter, sin cookies; el mismo que Didákora). No cuenta en local.
-GOATCOUNTER = '<script data-goatcounter="https://pasadoproximo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
+# Contador de visitas del portfolio (GoatCounter, sin cookies). Desde el 18-12-2026 uno propio (portfolio-jorge): Didákora se queda con el de antes. No cuenta en local.
+GOATCOUNTER = '<script data-goatcounter="https://portfolio-jorge.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>'
 
 
 def balanced(t, start, tag="div"):
